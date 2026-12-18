@@ -15,7 +15,7 @@ class SettingsScreen extends ConsumerStatefulWidget {
 }
 
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
-  static const _version = '0.1.0';
+  static const _version = '0.1.1';
   bool _busy = false;
 
   @override

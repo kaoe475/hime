@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -31,8 +32,19 @@ Future<void> main() async {
       );
     },
   );
-  await scheduler.initialize();
-  final launchResponse = await scheduler.launchResponse();
+  // Уведомления не должны блокировать запуск: если плагин недоступен
+  // (например, не хватает ресурса или разрешения), приложение всё равно стартует.
+  try {
+    await scheduler.initialize();
+  } catch (error, stack) {
+    debugPrint('Notification init failed: $error\n$stack');
+  }
+  NotificationResponse? launchResponse;
+  try {
+    launchResponse = await scheduler.launchResponse();
+  } catch (error, stack) {
+    debugPrint('Notification launch response failed: $error\n$stack');
+  }
 
   container = ProviderContainer(
     overrides: [
@@ -50,9 +62,10 @@ Future<void> main() async {
     ),
   );
 
-  if (launchResponse != null) {
+  final response = launchResponse;
+  if (response != null) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final parsed = ReminderAction.parseActionId(launchResponse.actionId);
+      final parsed = ReminderAction.parseActionId(response.actionId);
       if (parsed != null) {
         unawaited(
           container
@@ -62,7 +75,7 @@ Future<void> main() async {
         );
         return;
       }
-      final payload = launchResponse.payload;
+      final payload = response.payload;
       if (payload != null && payload.isNotEmpty) {
         appRouter.go('/chats/$payload');
       }

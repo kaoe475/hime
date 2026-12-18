@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Иконку уведомлений плагин ищет по имени во время выполнения,
+  поэтому shrinkResources не должен её удалять.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_notification" />
