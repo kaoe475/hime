@@ -31,7 +31,7 @@ class BackupService {
   final AppStrings _strings;
 
   static const format = 'hime-backup';
-  static const version = 2;
+  static const version = 3;
   static const _manifestName = 'backup.json';
 
   Future<Uint8List> exportArchive({DateTime? now}) async {
@@ -42,6 +42,11 @@ class BackupService {
     final tags = await _db.select(_db.tags).get();
     final dataItemTags = await _db.select(_db.dataItemTags).get();
     final chatDataLinks = await _db.select(_db.chatDataLinks).get();
+    final repetitionContainers = await _db
+        .select(_db.repetitionContainers)
+        .get();
+    final repeatItems = await _db.select(_db.repeatItems).get();
+    final reviewLogs = await _db.select(_db.reviewLogs).get();
     final settings = await _settings.load();
 
     final archive = Archive();
@@ -67,6 +72,11 @@ class BackupService {
       'tags': tags.map((row) => row.toJson()).toList(),
       'dataItemTags': dataItemTags.map((row) => row.toJson()).toList(),
       'chatDataLinks': chatDataLinks.map((row) => row.toJson()).toList(),
+      'repetitionContainers': repetitionContainers
+          .map((row) => row.toJson())
+          .toList(),
+      'repeatItems': repeatItems.map((row) => row.toJson()).toList(),
+      'reviewLogs': reviewLogs.map((row) => row.toJson()).toList(),
       'settings': <String, dynamic>{
         'theme': settings.theme.id,
         'languageCode': settings.languageCode,
@@ -114,8 +124,10 @@ class BackupService {
       throw const FormatException('Неизвестный формат архива');
     }
     final archiveVersion = decoded['version'];
-    // Версия 1 не содержала тегов и связей — восстанавливаем их пустыми.
-    if (archiveVersion != 1 && archiveVersion != version) {
+    // Версии 1–2 не содержали части таблиц — восстанавливаем их пустыми.
+    if (archiveVersion is! int ||
+        archiveVersion < 1 ||
+        archiveVersion > version) {
       throw FormatException('Неподдерживаемая версия архива: $archiveVersion');
     }
 
@@ -145,6 +157,21 @@ class BackupService {
       decoded['chatDataLinks'],
       ChatDataLinkRow.fromJson,
       'chatDataLinks',
+    );
+    final repetitionContainers = _parseOptionalList(
+      decoded['repetitionContainers'],
+      RepetitionContainerRow.fromJson,
+      'repetitionContainers',
+    );
+    final repeatItems = _parseOptionalList(
+      decoded['repeatItems'],
+      RepeatItemRow.fromJson,
+      'repeatItems',
+    );
+    final reviewLogs = _parseOptionalList(
+      decoded['reviewLogs'],
+      ReviewLogRow.fromJson,
+      'reviewLogs',
     );
 
     // Достаём вложения из zip и подставляем новые пути.
@@ -205,6 +232,9 @@ class BackupService {
       await _db.delete(_db.messages).go();
       await _db.delete(_db.scheduleEvents).go();
       await _db.delete(_db.chats).go();
+      await _db.delete(_db.reviewLogs).go();
+      await _db.delete(_db.repeatItems).go();
+      await _db.delete(_db.repetitionContainers).go();
       await _db.delete(_db.dataItems).go();
 
       for (final row in chats) {
@@ -227,6 +257,15 @@ class BackupService {
       }
       for (final row in chatDataLinks) {
         await _db.into(_db.chatDataLinks).insert(row);
+      }
+      for (final row in repetitionContainers) {
+        await _db.into(_db.repetitionContainers).insert(row);
+      }
+      for (final row in repeatItems) {
+        await _db.into(_db.repeatItems).insert(row);
+      }
+      for (final row in reviewLogs) {
+        await _db.into(_db.reviewLogs).insert(row);
       }
     });
 

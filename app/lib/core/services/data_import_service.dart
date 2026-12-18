@@ -15,6 +15,7 @@ class ImportResult {
     required this.content,
     required this.entries,
     this.skipped = 0,
+    this.pairs = const [],
   });
 
   final DataType type;
@@ -22,6 +23,9 @@ class ImportResult {
   final String content;
   final int entries;
   final int skipped;
+
+  /// Пары «вопрос — ответ» для типов dictionary/card (если применимо).
+  final List<(String, String)> pairs;
 }
 
 /// Чистый разбор импортируемых данных без обращения к БД и Flutter.
@@ -136,7 +140,7 @@ class DataImportService {
   }
 
   static ImportResult _readAnkiDatabase(Database db, String fileName) {
-    final pairs = <String>[];
+    final pairs = <(String, String)>[];
     var skipped = 0;
     final result = db.select('SELECT flds FROM notes ORDER BY id');
     for (final row in result) {
@@ -159,7 +163,7 @@ class DataImportService {
         skipped++;
         continue;
       }
-      pairs.add('$front — $back');
+      pairs.add((front, back));
     }
     if (pairs.isEmpty) {
       throw const FormatException('В коллекции Anki нет карточек с ответами');
@@ -168,9 +172,10 @@ class DataImportService {
     return ImportResult(
       type: DataType.card,
       title: title,
-      content: pairs.join('\n'),
+      content: pairs.map((pair) => '${pair.$1} — ${pair.$2}').join('\n'),
       entries: pairs.length,
       skipped: skipped,
+      pairs: pairs,
     );
   }
 
@@ -277,6 +282,7 @@ class DataImportService {
           content: content,
           entries: parsed.pairs.length,
           skipped: parsed.skipped,
+          pairs: parsed.pairs,
         );
       default:
         throw ArgumentError.value(type, 'type', 'Неподдерживаемый тип');

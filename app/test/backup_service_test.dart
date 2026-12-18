@@ -6,12 +6,14 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hime/core/data/drift_chat_repository.dart';
 import 'package:hime/core/data/drift_data_repository.dart';
+import 'package:hime/core/data/drift_repetition_repository.dart';
 import 'package:hime/core/data/drift_schedule_repository.dart';
 import 'package:hime/core/database/app_database.dart';
 import 'package:hime/core/i18n/app_strings.dart';
 import 'package:hime/core/models/app_settings.dart';
 import 'package:hime/core/models/chat_mode.dart';
 import 'package:hime/core/models/data_item.dart';
+import 'package:hime/core/models/repetition.dart';
 import 'package:hime/core/notifications/reminder_scheduler.dart';
 import 'package:hime/core/services/attachment_store.dart';
 import 'package:hime/core/services/backup_service.dart';
@@ -198,6 +200,49 @@ void main() {
       expect(chats.map((c) => c.title), ['Старый']);
     },
   );
+
+  test('архив сохраняет контейнер повторения, карточки и прогресс', () async {
+    final chats = DriftChatRepository(db, scheduler);
+    final data = DriftDataRepository(db);
+    final repeats = DriftRepetitionRepository(db, data);
+    final chatId = await chats.createChat(
+      title: 'Слова',
+      mode: ChatMode.repetition,
+    );
+    final containerId = await repeats.createContainer(
+      title: 'Слова',
+      content: 'hello — привет\ncat — кот',
+      scheduling: RepetitionScheduling.manual,
+      manualIntervalDays: 4,
+      dailyLimit: 12,
+    );
+    final container = await data.getById(containerId);
+    await data.attachToChat(chatId: chatId, item: container!);
+    final item = (await repeats.watchItems(containerId).first).first;
+    await repeats.review(item.id, RepeatRating.good);
+
+    final backup = await service().exportArchive();
+    await db.delete(db.reviewLogs).go();
+    await db.delete(db.repeatItems).go();
+    await db.delete(db.repetitionContainers).go();
+    await db.delete(db.chatDataLinks).go();
+    await db.delete(db.dataItems).go();
+    await db.delete(db.chats).go();
+
+    await service().restoreArchive(backup);
+
+    final restored = await repeats.getContainer(containerId);
+    expect(restored, isNotNull);
+    expect(restored!.scheduling, RepetitionScheduling.manual);
+    expect(restored.manualIntervalDays, 4);
+    expect(restored.dailyLimit, 12);
+    expect(await repeats.watchItems(containerId).first, hasLength(2));
+    expect(await db.select(db.reviewLogs).get(), hasLength(1));
+    expect(
+      (await repeats.getContainerForChat(chatId))!.dataItemId,
+      containerId,
+    );
+  });
 
   test('неподходящий файл даёт FormatException и не трогает данные', () async {
     final chatId = await DriftChatRepository(

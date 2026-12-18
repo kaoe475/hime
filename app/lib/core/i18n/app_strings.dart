@@ -334,9 +334,95 @@ class AppStrings {
     'No plugin installed yet — this mode will unlock later.',
   );
   String get setupRepetitionHint => _t(
-    'Чат повторения создаётся пустым. Материалы добавляются в «Данных» на следующем этапе.',
-    'The repetition chat starts empty. Materials are added in Data at the next step.',
+    'Материалы хранятся в «Данных» как объект-контейнер, а чат ссылается на них.',
+    'Materials live in Data as a container item, and the chat references them.',
   );
+  String get setupRepetitionTitle =>
+      _t('Контейнер повторения', 'Repetition container');
+  String get setupRepetitionMaterials => _t('Карточки', 'Cards');
+  String get setupRepetitionMaterialsHint => _t(
+    'Необязательно сейчас. Каждая строка: вопрос — ответ',
+    'Optional now. One card per line: question — answer',
+  );
+  String get setupRepetitionScheduling =>
+      _t('Расписание повторений', 'Review scheduling');
+  String get setupRepetitionSrs => _t('Алгоритм SRS', 'SRS algorithm');
+  String get setupRepetitionManual => _t('Ручной интервал', 'Manual interval');
+
+  String get repetitionNoContainer => _t(
+    'К чату пока не привязан контейнер повторения.',
+    'No repetition container is attached to this chat yet.',
+  );
+  String get repetitionCreateContainer =>
+      _t('Создать контейнер', 'Create container');
+  String get repetitionPickExisting =>
+      _t('Взять из «Данных»', 'Pick from Data');
+  String get repetitionPickEmpty =>
+      _t('В «Данных» нет объектов-карточек', 'No card items in Data yet');
+  String get repetitionStart => _t('Повторить', 'Review');
+  String get repetitionNoCards =>
+      _t('В контейнере пока нет карточек', 'No cards in the container yet');
+  String get repetitionNothingDue =>
+      _t('На сегодня всё повторено', 'Nothing due today');
+  String get repetitionSettings =>
+      _t('Настройки повторения', 'Repetition settings');
+  String get repetitionScheduling => _t('Расписание', 'Scheduling');
+  String get repetitionSrs => _t('Алгоритм SRS', 'SRS algorithm');
+  String get repetitionManual => _t('Ручной интервал', 'Manual interval');
+  String get repetitionManualDays => _t('Интервал, дней', 'Interval, days');
+  String get repetitionDailyLimit => _t('Карточек в день', 'Cards per day');
+  String get repetitionInvalidDays =>
+      _t('Введите целое число от 1 до 3650', 'Enter an integer from 1 to 3650');
+  String get repetitionInvalidLimit =>
+      _t('Введите целое число от 1 до 500', 'Enter an integer from 1 to 500');
+  String get repetitionSettingsSaved =>
+      _t('Настройки сохранены', 'Settings saved');
+  String get repetitionReset => _t('Сбросить прогресс', 'Reset progress');
+  String get repetitionResetTitle =>
+      _t('Сбросить прогресс?', 'Reset progress?');
+  String get repetitionResetBody => _t(
+    'Все карточки снова станут новыми.',
+    'All cards will become new again.',
+  );
+  String get repetitionResetDone => _t('Прогресс сброшен', 'Progress reset');
+  String repetitionStats(int total, int due, int learned) => _t(
+    'Всего $total · к повторению $due · выучено $learned',
+    'Total $total · due $due · learned $learned',
+  );
+  String repetitionEveryDays(int days) =>
+      _t('каждые $days дн.', 'every $days d');
+  String repetitionLimitShort(int limit) =>
+      _t('лимит $limit в день', '$limit/day');
+  String get repetitionAddCards => _t('Добавить карточки', 'Add cards');
+  String get repetitionAddCardsHint => _t(
+    'Каждая строка: вопрос — ответ',
+    'One card per line: question — answer',
+  );
+  String get repetitionAddCardsExample =>
+      _t('hello — привет\ncat — кот', 'hello — привет\ncat — кот');
+  String get repetitionImportAnki =>
+      _t('Импортировать Anki (.apkg)', 'Import Anki (.apkg)');
+  String repetitionCardsAdded(int count) =>
+      _t('Добавлено карточек: $count', 'Cards added: $count');
+  String get repetitionCardsNothingAdded =>
+      _t('Новых карточек нет', 'No new cards');
+  String get repetitionBadText => _t(
+    'Не удалось разобрать строки. Формат: вопрос — ответ',
+    'Could not parse lines. Format: question — answer',
+  );
+  String get repetitionShowAnswer => _t('Показать ответ', 'Show answer');
+  String get repetitionReviewAgain => _t('Снова', 'Again');
+  String get repetitionReviewHard => _t('Трудно', 'Hard');
+  String get repetitionReviewGood => _t('Хорошо', 'Good');
+  String get repetitionReviewEasy => _t('Легко', 'Easy');
+  String get repetitionReviewed => _t('Повторил', 'Reviewed');
+  String repetitionProgressOf(int current, int total) =>
+      _t('$current из $total', '$current of $total');
+  String repetitionSessionDone(int reviewed) => _t(
+    'Готово! Повторено карточек: $reviewed',
+    'Done! Cards reviewed: $reviewed',
+  );
+  String get repetitionClose => _t('Закрыть', 'Close');
   String get setupTriageHint => _t(
     'Разбор работает и без нейронки: можно складывать ссылки и заметки, а ИИ подключим позже.',
     'Triage works without AI: collect links and notes now, connect AI later.',

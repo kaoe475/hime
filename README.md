@@ -1,7 +1,7 @@
 ---
 type: readme
 status: живой
-updated: 2026-12-17
+updated: 2026-12-18
 tags: [hime]
 ---
 

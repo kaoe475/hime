@@ -5,7 +5,9 @@ import '../core/data/chat_repository.dart';
 import '../core/data/data_repository.dart';
 import '../core/data/drift_chat_repository.dart';
 import '../core/data/drift_data_repository.dart';
+import '../core/data/drift_repetition_repository.dart';
 import '../core/data/drift_schedule_repository.dart';
+import '../core/data/repetition_repository.dart';
 import '../core/data/schedule_repository.dart';
 import '../core/data/settings_repository.dart';
 import '../core/database/app_database.dart';
@@ -14,6 +16,7 @@ import '../core/models/app_settings.dart';
 import '../core/models/chat.dart';
 import '../core/models/data_item.dart';
 import '../core/models/message.dart';
+import '../core/models/repetition.dart';
 import '../core/models/schedule_event.dart';
 import '../core/notifications/local_notification_scheduler.dart';
 import '../core/notifications/reminder_scheduler.dart';
@@ -48,6 +51,13 @@ final scheduleRepositoryProvider = Provider<ScheduleRepository>(
 
 final dataRepositoryProvider = Provider<DataRepository>(
   (ref) => DriftDataRepository(ref.watch(databaseProvider)),
+);
+
+final repetitionRepositoryProvider = Provider<RepetitionRepository>(
+  (ref) => DriftRepetitionRepository(
+    ref.watch(databaseProvider),
+    ref.watch(dataRepositoryProvider),
+  ),
 );
 
 final settingsRepositoryProvider = Provider<SettingsRepository>(
@@ -146,3 +156,14 @@ final dataSearchProvider = FutureProvider.autoDispose
     .family<List<DataItem>, String>((ref, query) {
       return ref.watch(dataRepositoryProvider).search(query);
     });
+
+final repetitionContainerProvider =
+    StreamProvider.family<RepetitionContainer?, String>(
+      (ref, chatId) =>
+          ref.watch(repetitionRepositoryProvider).watchContainerForChat(chatId),
+    );
+
+final repeatItemsProvider = StreamProvider.family<List<RepeatItem>, String>(
+  (ref, containerId) =>
+      ref.watch(repetitionRepositoryProvider).watchItems(containerId),
+);

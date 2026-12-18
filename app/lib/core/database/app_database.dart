@@ -105,6 +105,56 @@ class ChatDataLinks extends Table {
   Set<Column> get primaryKey => {chatId, dataItemId};
 }
 
+/// Метаданные контейнера повторения (сам контейнер — `data_items` типа card).
+@DataClassName('RepetitionContainerRow')
+class RepetitionContainers extends Table {
+  TextColumn get dataItemId =>
+      text().references(DataItems, #id, onDelete: KeyAction.cascade)();
+  TextColumn get scheduling => text().withDefault(const Constant('srs'))();
+  IntColumn get manualIntervalDays =>
+      integer().withDefault(const Constant(1))();
+  IntColumn get dailyLimit => integer().withDefault(const Constant(20))();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {dataItemId};
+}
+
+/// Карточка повторения «вопрос — ответ».
+@DataClassName('RepeatItemRow')
+class RepeatItems extends Table {
+  TextColumn get id => text()();
+  TextColumn get containerId =>
+      text().references(DataItems, #id, onDelete: KeyAction.cascade)();
+  TextColumn get front => text()();
+  TextColumn get back => text()();
+  TextColumn get state => text().withDefault(const Constant('new'))();
+  DateTimeColumn get dueAt => dateTime()();
+  IntColumn get intervalDays => integer().withDefault(const Constant(0))();
+  RealColumn get ease => real().withDefault(const Constant(2.5))();
+  IntColumn get reps => integer().withDefault(const Constant(0))();
+  IntColumn get lapses => integer().withDefault(const Constant(0))();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// История ответов для SRS.
+@DataClassName('ReviewLogRow')
+class ReviewLogs extends Table {
+  TextColumn get id => text()();
+  TextColumn get itemId =>
+      text().references(RepeatItems, #id, onDelete: KeyAction.cascade)();
+  TextColumn get rating => text()();
+  DateTimeColumn get answeredAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
 /// Класс строки списка чатов: чат + последнее сообщение.
 class ChatWithLast {
   const ChatWithLast({required this.chat, this.lastText, this.lastMessageAt});
@@ -115,7 +165,18 @@ class ChatWithLast {
 }
 
 @DriftDatabase(
-  tables: [Chats, Messages, ScheduleEvents, DataItems, Tags, DataItemTags, ChatDataLinks],
+  tables: [
+    Chats,
+    Messages,
+    ScheduleEvents,
+    DataItems,
+    Tags,
+    DataItemTags,
+    ChatDataLinks,
+    RepetitionContainers,
+    RepeatItems,
+    ReviewLogs,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(driftDatabase(name: 'hime'));
@@ -124,7 +185,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.withExecutor(super.executor);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   /// Даты храним текстом ISO-8601: это сохраняет микросекунды и даёт
   /// корректный порядок сообщений, отправленных в одну секунду.
@@ -147,6 +208,11 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(tags);
         await m.createTable(dataItemTags);
         await m.createTable(chatDataLinks);
+      }
+      if (from < 4) {
+        await m.createTable(repetitionContainers);
+        await m.createTable(repeatItems);
+        await m.createTable(reviewLogs);
       }
     },
     beforeOpen: (details) async {

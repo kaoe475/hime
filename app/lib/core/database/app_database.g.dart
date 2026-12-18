@@ -2968,6 +2968,1444 @@ class ChatDataLinksCompanion extends UpdateCompanion<ChatDataLinkRow> {
   }
 }
 
+class $RepetitionContainersTable extends RepetitionContainers
+    with TableInfo<$RepetitionContainersTable, RepetitionContainerRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RepetitionContainersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _dataItemIdMeta = const VerificationMeta(
+    'dataItemId',
+  );
+  @override
+  late final GeneratedColumn<String> dataItemId = GeneratedColumn<String>(
+    'data_item_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES data_items (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _schedulingMeta = const VerificationMeta(
+    'scheduling',
+  );
+  @override
+  late final GeneratedColumn<String> scheduling = GeneratedColumn<String>(
+    'scheduling',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('srs'),
+  );
+  static const VerificationMeta _manualIntervalDaysMeta =
+      const VerificationMeta('manualIntervalDays');
+  @override
+  late final GeneratedColumn<int> manualIntervalDays = GeneratedColumn<int>(
+    'manual_interval_days',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _dailyLimitMeta = const VerificationMeta(
+    'dailyLimit',
+  );
+  @override
+  late final GeneratedColumn<int> dailyLimit = GeneratedColumn<int>(
+    'daily_limit',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(20),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    dataItemId,
+    scheduling,
+    manualIntervalDays,
+    dailyLimit,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'repetition_containers';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RepetitionContainerRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('data_item_id')) {
+      context.handle(
+        _dataItemIdMeta,
+        dataItemId.isAcceptableOrUnknown(
+          data['data_item_id']!,
+          _dataItemIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_dataItemIdMeta);
+    }
+    if (data.containsKey('scheduling')) {
+      context.handle(
+        _schedulingMeta,
+        scheduling.isAcceptableOrUnknown(data['scheduling']!, _schedulingMeta),
+      );
+    }
+    if (data.containsKey('manual_interval_days')) {
+      context.handle(
+        _manualIntervalDaysMeta,
+        manualIntervalDays.isAcceptableOrUnknown(
+          data['manual_interval_days']!,
+          _manualIntervalDaysMeta,
+        ),
+      );
+    }
+    if (data.containsKey('daily_limit')) {
+      context.handle(
+        _dailyLimitMeta,
+        dailyLimit.isAcceptableOrUnknown(data['daily_limit']!, _dailyLimitMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {dataItemId};
+  @override
+  RepetitionContainerRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RepetitionContainerRow(
+      dataItemId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}data_item_id'],
+      )!,
+      scheduling: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}scheduling'],
+      )!,
+      manualIntervalDays: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}manual_interval_days'],
+      )!,
+      dailyLimit: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}daily_limit'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $RepetitionContainersTable createAlias(String alias) {
+    return $RepetitionContainersTable(attachedDatabase, alias);
+  }
+}
+
+class RepetitionContainerRow extends DataClass
+    implements Insertable<RepetitionContainerRow> {
+  final String dataItemId;
+  final String scheduling;
+  final int manualIntervalDays;
+  final int dailyLimit;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const RepetitionContainerRow({
+    required this.dataItemId,
+    required this.scheduling,
+    required this.manualIntervalDays,
+    required this.dailyLimit,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['data_item_id'] = Variable<String>(dataItemId);
+    map['scheduling'] = Variable<String>(scheduling);
+    map['manual_interval_days'] = Variable<int>(manualIntervalDays);
+    map['daily_limit'] = Variable<int>(dailyLimit);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  RepetitionContainersCompanion toCompanion(bool nullToAbsent) {
+    return RepetitionContainersCompanion(
+      dataItemId: Value(dataItemId),
+      scheduling: Value(scheduling),
+      manualIntervalDays: Value(manualIntervalDays),
+      dailyLimit: Value(dailyLimit),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory RepetitionContainerRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RepetitionContainerRow(
+      dataItemId: serializer.fromJson<String>(json['dataItemId']),
+      scheduling: serializer.fromJson<String>(json['scheduling']),
+      manualIntervalDays: serializer.fromJson<int>(json['manualIntervalDays']),
+      dailyLimit: serializer.fromJson<int>(json['dailyLimit']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'dataItemId': serializer.toJson<String>(dataItemId),
+      'scheduling': serializer.toJson<String>(scheduling),
+      'manualIntervalDays': serializer.toJson<int>(manualIntervalDays),
+      'dailyLimit': serializer.toJson<int>(dailyLimit),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  RepetitionContainerRow copyWith({
+    String? dataItemId,
+    String? scheduling,
+    int? manualIntervalDays,
+    int? dailyLimit,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => RepetitionContainerRow(
+    dataItemId: dataItemId ?? this.dataItemId,
+    scheduling: scheduling ?? this.scheduling,
+    manualIntervalDays: manualIntervalDays ?? this.manualIntervalDays,
+    dailyLimit: dailyLimit ?? this.dailyLimit,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  RepetitionContainerRow copyWithCompanion(RepetitionContainersCompanion data) {
+    return RepetitionContainerRow(
+      dataItemId: data.dataItemId.present
+          ? data.dataItemId.value
+          : this.dataItemId,
+      scheduling: data.scheduling.present
+          ? data.scheduling.value
+          : this.scheduling,
+      manualIntervalDays: data.manualIntervalDays.present
+          ? data.manualIntervalDays.value
+          : this.manualIntervalDays,
+      dailyLimit: data.dailyLimit.present
+          ? data.dailyLimit.value
+          : this.dailyLimit,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RepetitionContainerRow(')
+          ..write('dataItemId: $dataItemId, ')
+          ..write('scheduling: $scheduling, ')
+          ..write('manualIntervalDays: $manualIntervalDays, ')
+          ..write('dailyLimit: $dailyLimit, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    dataItemId,
+    scheduling,
+    manualIntervalDays,
+    dailyLimit,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RepetitionContainerRow &&
+          other.dataItemId == this.dataItemId &&
+          other.scheduling == this.scheduling &&
+          other.manualIntervalDays == this.manualIntervalDays &&
+          other.dailyLimit == this.dailyLimit &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class RepetitionContainersCompanion
+    extends UpdateCompanion<RepetitionContainerRow> {
+  final Value<String> dataItemId;
+  final Value<String> scheduling;
+  final Value<int> manualIntervalDays;
+  final Value<int> dailyLimit;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const RepetitionContainersCompanion({
+    this.dataItemId = const Value.absent(),
+    this.scheduling = const Value.absent(),
+    this.manualIntervalDays = const Value.absent(),
+    this.dailyLimit = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RepetitionContainersCompanion.insert({
+    required String dataItemId,
+    this.scheduling = const Value.absent(),
+    this.manualIntervalDays = const Value.absent(),
+    this.dailyLimit = const Value.absent(),
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : dataItemId = Value(dataItemId),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<RepetitionContainerRow> custom({
+    Expression<String>? dataItemId,
+    Expression<String>? scheduling,
+    Expression<int>? manualIntervalDays,
+    Expression<int>? dailyLimit,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (dataItemId != null) 'data_item_id': dataItemId,
+      if (scheduling != null) 'scheduling': scheduling,
+      if (manualIntervalDays != null)
+        'manual_interval_days': manualIntervalDays,
+      if (dailyLimit != null) 'daily_limit': dailyLimit,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RepetitionContainersCompanion copyWith({
+    Value<String>? dataItemId,
+    Value<String>? scheduling,
+    Value<int>? manualIntervalDays,
+    Value<int>? dailyLimit,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return RepetitionContainersCompanion(
+      dataItemId: dataItemId ?? this.dataItemId,
+      scheduling: scheduling ?? this.scheduling,
+      manualIntervalDays: manualIntervalDays ?? this.manualIntervalDays,
+      dailyLimit: dailyLimit ?? this.dailyLimit,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (dataItemId.present) {
+      map['data_item_id'] = Variable<String>(dataItemId.value);
+    }
+    if (scheduling.present) {
+      map['scheduling'] = Variable<String>(scheduling.value);
+    }
+    if (manualIntervalDays.present) {
+      map['manual_interval_days'] = Variable<int>(manualIntervalDays.value);
+    }
+    if (dailyLimit.present) {
+      map['daily_limit'] = Variable<int>(dailyLimit.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RepetitionContainersCompanion(')
+          ..write('dataItemId: $dataItemId, ')
+          ..write('scheduling: $scheduling, ')
+          ..write('manualIntervalDays: $manualIntervalDays, ')
+          ..write('dailyLimit: $dailyLimit, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $RepeatItemsTable extends RepeatItems
+    with TableInfo<$RepeatItemsTable, RepeatItemRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RepeatItemsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _containerIdMeta = const VerificationMeta(
+    'containerId',
+  );
+  @override
+  late final GeneratedColumn<String> containerId = GeneratedColumn<String>(
+    'container_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES data_items (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _frontMeta = const VerificationMeta('front');
+  @override
+  late final GeneratedColumn<String> front = GeneratedColumn<String>(
+    'front',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _backMeta = const VerificationMeta('back');
+  @override
+  late final GeneratedColumn<String> back = GeneratedColumn<String>(
+    'back',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
+  @override
+  late final GeneratedColumn<String> state = GeneratedColumn<String>(
+    'state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('new'),
+  );
+  static const VerificationMeta _dueAtMeta = const VerificationMeta('dueAt');
+  @override
+  late final GeneratedColumn<DateTime> dueAt = GeneratedColumn<DateTime>(
+    'due_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _intervalDaysMeta = const VerificationMeta(
+    'intervalDays',
+  );
+  @override
+  late final GeneratedColumn<int> intervalDays = GeneratedColumn<int>(
+    'interval_days',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _easeMeta = const VerificationMeta('ease');
+  @override
+  late final GeneratedColumn<double> ease = GeneratedColumn<double>(
+    'ease',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(2.5),
+  );
+  static const VerificationMeta _repsMeta = const VerificationMeta('reps');
+  @override
+  late final GeneratedColumn<int> reps = GeneratedColumn<int>(
+    'reps',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _lapsesMeta = const VerificationMeta('lapses');
+  @override
+  late final GeneratedColumn<int> lapses = GeneratedColumn<int>(
+    'lapses',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    containerId,
+    front,
+    back,
+    state,
+    dueAt,
+    intervalDays,
+    ease,
+    reps,
+    lapses,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'repeat_items';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RepeatItemRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('container_id')) {
+      context.handle(
+        _containerIdMeta,
+        containerId.isAcceptableOrUnknown(
+          data['container_id']!,
+          _containerIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_containerIdMeta);
+    }
+    if (data.containsKey('front')) {
+      context.handle(
+        _frontMeta,
+        front.isAcceptableOrUnknown(data['front']!, _frontMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_frontMeta);
+    }
+    if (data.containsKey('back')) {
+      context.handle(
+        _backMeta,
+        back.isAcceptableOrUnknown(data['back']!, _backMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_backMeta);
+    }
+    if (data.containsKey('state')) {
+      context.handle(
+        _stateMeta,
+        state.isAcceptableOrUnknown(data['state']!, _stateMeta),
+      );
+    }
+    if (data.containsKey('due_at')) {
+      context.handle(
+        _dueAtMeta,
+        dueAt.isAcceptableOrUnknown(data['due_at']!, _dueAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dueAtMeta);
+    }
+    if (data.containsKey('interval_days')) {
+      context.handle(
+        _intervalDaysMeta,
+        intervalDays.isAcceptableOrUnknown(
+          data['interval_days']!,
+          _intervalDaysMeta,
+        ),
+      );
+    }
+    if (data.containsKey('ease')) {
+      context.handle(
+        _easeMeta,
+        ease.isAcceptableOrUnknown(data['ease']!, _easeMeta),
+      );
+    }
+    if (data.containsKey('reps')) {
+      context.handle(
+        _repsMeta,
+        reps.isAcceptableOrUnknown(data['reps']!, _repsMeta),
+      );
+    }
+    if (data.containsKey('lapses')) {
+      context.handle(
+        _lapsesMeta,
+        lapses.isAcceptableOrUnknown(data['lapses']!, _lapsesMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  RepeatItemRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RepeatItemRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      containerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}container_id'],
+      )!,
+      front: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}front'],
+      )!,
+      back: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}back'],
+      )!,
+      state: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state'],
+      )!,
+      dueAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}due_at'],
+      )!,
+      intervalDays: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}interval_days'],
+      )!,
+      ease: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}ease'],
+      )!,
+      reps: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}reps'],
+      )!,
+      lapses: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}lapses'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $RepeatItemsTable createAlias(String alias) {
+    return $RepeatItemsTable(attachedDatabase, alias);
+  }
+}
+
+class RepeatItemRow extends DataClass implements Insertable<RepeatItemRow> {
+  final String id;
+  final String containerId;
+  final String front;
+  final String back;
+  final String state;
+  final DateTime dueAt;
+  final int intervalDays;
+  final double ease;
+  final int reps;
+  final int lapses;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const RepeatItemRow({
+    required this.id,
+    required this.containerId,
+    required this.front,
+    required this.back,
+    required this.state,
+    required this.dueAt,
+    required this.intervalDays,
+    required this.ease,
+    required this.reps,
+    required this.lapses,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['container_id'] = Variable<String>(containerId);
+    map['front'] = Variable<String>(front);
+    map['back'] = Variable<String>(back);
+    map['state'] = Variable<String>(state);
+    map['due_at'] = Variable<DateTime>(dueAt);
+    map['interval_days'] = Variable<int>(intervalDays);
+    map['ease'] = Variable<double>(ease);
+    map['reps'] = Variable<int>(reps);
+    map['lapses'] = Variable<int>(lapses);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  RepeatItemsCompanion toCompanion(bool nullToAbsent) {
+    return RepeatItemsCompanion(
+      id: Value(id),
+      containerId: Value(containerId),
+      front: Value(front),
+      back: Value(back),
+      state: Value(state),
+      dueAt: Value(dueAt),
+      intervalDays: Value(intervalDays),
+      ease: Value(ease),
+      reps: Value(reps),
+      lapses: Value(lapses),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory RepeatItemRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RepeatItemRow(
+      id: serializer.fromJson<String>(json['id']),
+      containerId: serializer.fromJson<String>(json['containerId']),
+      front: serializer.fromJson<String>(json['front']),
+      back: serializer.fromJson<String>(json['back']),
+      state: serializer.fromJson<String>(json['state']),
+      dueAt: serializer.fromJson<DateTime>(json['dueAt']),
+      intervalDays: serializer.fromJson<int>(json['intervalDays']),
+      ease: serializer.fromJson<double>(json['ease']),
+      reps: serializer.fromJson<int>(json['reps']),
+      lapses: serializer.fromJson<int>(json['lapses']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'containerId': serializer.toJson<String>(containerId),
+      'front': serializer.toJson<String>(front),
+      'back': serializer.toJson<String>(back),
+      'state': serializer.toJson<String>(state),
+      'dueAt': serializer.toJson<DateTime>(dueAt),
+      'intervalDays': serializer.toJson<int>(intervalDays),
+      'ease': serializer.toJson<double>(ease),
+      'reps': serializer.toJson<int>(reps),
+      'lapses': serializer.toJson<int>(lapses),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  RepeatItemRow copyWith({
+    String? id,
+    String? containerId,
+    String? front,
+    String? back,
+    String? state,
+    DateTime? dueAt,
+    int? intervalDays,
+    double? ease,
+    int? reps,
+    int? lapses,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => RepeatItemRow(
+    id: id ?? this.id,
+    containerId: containerId ?? this.containerId,
+    front: front ?? this.front,
+    back: back ?? this.back,
+    state: state ?? this.state,
+    dueAt: dueAt ?? this.dueAt,
+    intervalDays: intervalDays ?? this.intervalDays,
+    ease: ease ?? this.ease,
+    reps: reps ?? this.reps,
+    lapses: lapses ?? this.lapses,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  RepeatItemRow copyWithCompanion(RepeatItemsCompanion data) {
+    return RepeatItemRow(
+      id: data.id.present ? data.id.value : this.id,
+      containerId: data.containerId.present
+          ? data.containerId.value
+          : this.containerId,
+      front: data.front.present ? data.front.value : this.front,
+      back: data.back.present ? data.back.value : this.back,
+      state: data.state.present ? data.state.value : this.state,
+      dueAt: data.dueAt.present ? data.dueAt.value : this.dueAt,
+      intervalDays: data.intervalDays.present
+          ? data.intervalDays.value
+          : this.intervalDays,
+      ease: data.ease.present ? data.ease.value : this.ease,
+      reps: data.reps.present ? data.reps.value : this.reps,
+      lapses: data.lapses.present ? data.lapses.value : this.lapses,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RepeatItemRow(')
+          ..write('id: $id, ')
+          ..write('containerId: $containerId, ')
+          ..write('front: $front, ')
+          ..write('back: $back, ')
+          ..write('state: $state, ')
+          ..write('dueAt: $dueAt, ')
+          ..write('intervalDays: $intervalDays, ')
+          ..write('ease: $ease, ')
+          ..write('reps: $reps, ')
+          ..write('lapses: $lapses, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    containerId,
+    front,
+    back,
+    state,
+    dueAt,
+    intervalDays,
+    ease,
+    reps,
+    lapses,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RepeatItemRow &&
+          other.id == this.id &&
+          other.containerId == this.containerId &&
+          other.front == this.front &&
+          other.back == this.back &&
+          other.state == this.state &&
+          other.dueAt == this.dueAt &&
+          other.intervalDays == this.intervalDays &&
+          other.ease == this.ease &&
+          other.reps == this.reps &&
+          other.lapses == this.lapses &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class RepeatItemsCompanion extends UpdateCompanion<RepeatItemRow> {
+  final Value<String> id;
+  final Value<String> containerId;
+  final Value<String> front;
+  final Value<String> back;
+  final Value<String> state;
+  final Value<DateTime> dueAt;
+  final Value<int> intervalDays;
+  final Value<double> ease;
+  final Value<int> reps;
+  final Value<int> lapses;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const RepeatItemsCompanion({
+    this.id = const Value.absent(),
+    this.containerId = const Value.absent(),
+    this.front = const Value.absent(),
+    this.back = const Value.absent(),
+    this.state = const Value.absent(),
+    this.dueAt = const Value.absent(),
+    this.intervalDays = const Value.absent(),
+    this.ease = const Value.absent(),
+    this.reps = const Value.absent(),
+    this.lapses = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RepeatItemsCompanion.insert({
+    required String id,
+    required String containerId,
+    required String front,
+    required String back,
+    this.state = const Value.absent(),
+    required DateTime dueAt,
+    this.intervalDays = const Value.absent(),
+    this.ease = const Value.absent(),
+    this.reps = const Value.absent(),
+    this.lapses = const Value.absent(),
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       containerId = Value(containerId),
+       front = Value(front),
+       back = Value(back),
+       dueAt = Value(dueAt),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<RepeatItemRow> custom({
+    Expression<String>? id,
+    Expression<String>? containerId,
+    Expression<String>? front,
+    Expression<String>? back,
+    Expression<String>? state,
+    Expression<DateTime>? dueAt,
+    Expression<int>? intervalDays,
+    Expression<double>? ease,
+    Expression<int>? reps,
+    Expression<int>? lapses,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (containerId != null) 'container_id': containerId,
+      if (front != null) 'front': front,
+      if (back != null) 'back': back,
+      if (state != null) 'state': state,
+      if (dueAt != null) 'due_at': dueAt,
+      if (intervalDays != null) 'interval_days': intervalDays,
+      if (ease != null) 'ease': ease,
+      if (reps != null) 'reps': reps,
+      if (lapses != null) 'lapses': lapses,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RepeatItemsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? containerId,
+    Value<String>? front,
+    Value<String>? back,
+    Value<String>? state,
+    Value<DateTime>? dueAt,
+    Value<int>? intervalDays,
+    Value<double>? ease,
+    Value<int>? reps,
+    Value<int>? lapses,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return RepeatItemsCompanion(
+      id: id ?? this.id,
+      containerId: containerId ?? this.containerId,
+      front: front ?? this.front,
+      back: back ?? this.back,
+      state: state ?? this.state,
+      dueAt: dueAt ?? this.dueAt,
+      intervalDays: intervalDays ?? this.intervalDays,
+      ease: ease ?? this.ease,
+      reps: reps ?? this.reps,
+      lapses: lapses ?? this.lapses,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (containerId.present) {
+      map['container_id'] = Variable<String>(containerId.value);
+    }
+    if (front.present) {
+      map['front'] = Variable<String>(front.value);
+    }
+    if (back.present) {
+      map['back'] = Variable<String>(back.value);
+    }
+    if (state.present) {
+      map['state'] = Variable<String>(state.value);
+    }
+    if (dueAt.present) {
+      map['due_at'] = Variable<DateTime>(dueAt.value);
+    }
+    if (intervalDays.present) {
+      map['interval_days'] = Variable<int>(intervalDays.value);
+    }
+    if (ease.present) {
+      map['ease'] = Variable<double>(ease.value);
+    }
+    if (reps.present) {
+      map['reps'] = Variable<int>(reps.value);
+    }
+    if (lapses.present) {
+      map['lapses'] = Variable<int>(lapses.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RepeatItemsCompanion(')
+          ..write('id: $id, ')
+          ..write('containerId: $containerId, ')
+          ..write('front: $front, ')
+          ..write('back: $back, ')
+          ..write('state: $state, ')
+          ..write('dueAt: $dueAt, ')
+          ..write('intervalDays: $intervalDays, ')
+          ..write('ease: $ease, ')
+          ..write('reps: $reps, ')
+          ..write('lapses: $lapses, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ReviewLogsTable extends ReviewLogs
+    with TableInfo<$ReviewLogsTable, ReviewLogRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ReviewLogsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _itemIdMeta = const VerificationMeta('itemId');
+  @override
+  late final GeneratedColumn<String> itemId = GeneratedColumn<String>(
+    'item_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES repeat_items (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _ratingMeta = const VerificationMeta('rating');
+  @override
+  late final GeneratedColumn<String> rating = GeneratedColumn<String>(
+    'rating',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _answeredAtMeta = const VerificationMeta(
+    'answeredAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> answeredAt = GeneratedColumn<DateTime>(
+    'answered_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, itemId, rating, answeredAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'review_logs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ReviewLogRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('item_id')) {
+      context.handle(
+        _itemIdMeta,
+        itemId.isAcceptableOrUnknown(data['item_id']!, _itemIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_itemIdMeta);
+    }
+    if (data.containsKey('rating')) {
+      context.handle(
+        _ratingMeta,
+        rating.isAcceptableOrUnknown(data['rating']!, _ratingMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ratingMeta);
+    }
+    if (data.containsKey('answered_at')) {
+      context.handle(
+        _answeredAtMeta,
+        answeredAt.isAcceptableOrUnknown(data['answered_at']!, _answeredAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_answeredAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ReviewLogRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ReviewLogRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      itemId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}item_id'],
+      )!,
+      rating: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}rating'],
+      )!,
+      answeredAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}answered_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ReviewLogsTable createAlias(String alias) {
+    return $ReviewLogsTable(attachedDatabase, alias);
+  }
+}
+
+class ReviewLogRow extends DataClass implements Insertable<ReviewLogRow> {
+  final String id;
+  final String itemId;
+  final String rating;
+  final DateTime answeredAt;
+  const ReviewLogRow({
+    required this.id,
+    required this.itemId,
+    required this.rating,
+    required this.answeredAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['item_id'] = Variable<String>(itemId);
+    map['rating'] = Variable<String>(rating);
+    map['answered_at'] = Variable<DateTime>(answeredAt);
+    return map;
+  }
+
+  ReviewLogsCompanion toCompanion(bool nullToAbsent) {
+    return ReviewLogsCompanion(
+      id: Value(id),
+      itemId: Value(itemId),
+      rating: Value(rating),
+      answeredAt: Value(answeredAt),
+    );
+  }
+
+  factory ReviewLogRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ReviewLogRow(
+      id: serializer.fromJson<String>(json['id']),
+      itemId: serializer.fromJson<String>(json['itemId']),
+      rating: serializer.fromJson<String>(json['rating']),
+      answeredAt: serializer.fromJson<DateTime>(json['answeredAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'itemId': serializer.toJson<String>(itemId),
+      'rating': serializer.toJson<String>(rating),
+      'answeredAt': serializer.toJson<DateTime>(answeredAt),
+    };
+  }
+
+  ReviewLogRow copyWith({
+    String? id,
+    String? itemId,
+    String? rating,
+    DateTime? answeredAt,
+  }) => ReviewLogRow(
+    id: id ?? this.id,
+    itemId: itemId ?? this.itemId,
+    rating: rating ?? this.rating,
+    answeredAt: answeredAt ?? this.answeredAt,
+  );
+  ReviewLogRow copyWithCompanion(ReviewLogsCompanion data) {
+    return ReviewLogRow(
+      id: data.id.present ? data.id.value : this.id,
+      itemId: data.itemId.present ? data.itemId.value : this.itemId,
+      rating: data.rating.present ? data.rating.value : this.rating,
+      answeredAt: data.answeredAt.present
+          ? data.answeredAt.value
+          : this.answeredAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReviewLogRow(')
+          ..write('id: $id, ')
+          ..write('itemId: $itemId, ')
+          ..write('rating: $rating, ')
+          ..write('answeredAt: $answeredAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, itemId, rating, answeredAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ReviewLogRow &&
+          other.id == this.id &&
+          other.itemId == this.itemId &&
+          other.rating == this.rating &&
+          other.answeredAt == this.answeredAt);
+}
+
+class ReviewLogsCompanion extends UpdateCompanion<ReviewLogRow> {
+  final Value<String> id;
+  final Value<String> itemId;
+  final Value<String> rating;
+  final Value<DateTime> answeredAt;
+  final Value<int> rowid;
+  const ReviewLogsCompanion({
+    this.id = const Value.absent(),
+    this.itemId = const Value.absent(),
+    this.rating = const Value.absent(),
+    this.answeredAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ReviewLogsCompanion.insert({
+    required String id,
+    required String itemId,
+    required String rating,
+    required DateTime answeredAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       itemId = Value(itemId),
+       rating = Value(rating),
+       answeredAt = Value(answeredAt);
+  static Insertable<ReviewLogRow> custom({
+    Expression<String>? id,
+    Expression<String>? itemId,
+    Expression<String>? rating,
+    Expression<DateTime>? answeredAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (itemId != null) 'item_id': itemId,
+      if (rating != null) 'rating': rating,
+      if (answeredAt != null) 'answered_at': answeredAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ReviewLogsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? itemId,
+    Value<String>? rating,
+    Value<DateTime>? answeredAt,
+    Value<int>? rowid,
+  }) {
+    return ReviewLogsCompanion(
+      id: id ?? this.id,
+      itemId: itemId ?? this.itemId,
+      rating: rating ?? this.rating,
+      answeredAt: answeredAt ?? this.answeredAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (itemId.present) {
+      map['item_id'] = Variable<String>(itemId.value);
+    }
+    if (rating.present) {
+      map['rating'] = Variable<String>(rating.value);
+    }
+    if (answeredAt.present) {
+      map['answered_at'] = Variable<DateTime>(answeredAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReviewLogsCompanion(')
+          ..write('id: $id, ')
+          ..write('itemId: $itemId, ')
+          ..write('rating: $rating, ')
+          ..write('answeredAt: $answeredAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -2978,6 +4416,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $TagsTable tags = $TagsTable(this);
   late final $DataItemTagsTable dataItemTags = $DataItemTagsTable(this);
   late final $ChatDataLinksTable chatDataLinks = $ChatDataLinksTable(this);
+  late final $RepetitionContainersTable repetitionContainers =
+      $RepetitionContainersTable(this);
+  late final $RepeatItemsTable repeatItems = $RepeatItemsTable(this);
+  late final $ReviewLogsTable reviewLogs = $ReviewLogsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2990,6 +4432,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     tags,
     dataItemTags,
     chatDataLinks,
+    repetitionContainers,
+    repeatItems,
+    reviewLogs,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -3034,6 +4479,27 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('chat_data_links', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'data_items',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('repetition_containers', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'data_items',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('repeat_items', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'repeat_items',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('review_logs', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -4449,6 +5915,49 @@ final class $$DataItemsTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<
+    $RepetitionContainersTable,
+    List<RepetitionContainerRow>
+  >
+  _repetitionContainersRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.repetitionContainers,
+        aliasName: 'data_items__id__repetition_containers__data_item_id',
+      );
+
+  $$RepetitionContainersTableProcessedTableManager
+  get repetitionContainersRefs {
+    final manager = $$RepetitionContainersTableTableManager(
+      $_db,
+      $_db.repetitionContainers,
+    ).filter((f) => f.dataItemId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _repetitionContainersRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$RepeatItemsTable, List<RepeatItemRow>>
+  _repeatItemsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.repeatItems,
+    aliasName: 'data_items__id__repeat_items__container_id',
+  );
+
+  $$RepeatItemsTableProcessedTableManager get repeatItemsRefs {
+    final manager = $$RepeatItemsTableTableManager(
+      $_db,
+      $_db.repeatItems,
+    ).filter((f) => f.containerId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_repeatItemsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$DataItemsTableFilterComposer
@@ -4546,6 +6055,56 @@ class $$DataItemsTableFilterComposer
           }) => $$ChatDataLinksTableFilterComposer(
             $db: $db,
             $table: $db.chatDataLinks,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> repetitionContainersRefs(
+    Expression<bool> Function($$RepetitionContainersTableFilterComposer f) f,
+  ) {
+    final $$RepetitionContainersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.repetitionContainers,
+      getReferencedColumn: (t) => t.dataItemId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$RepetitionContainersTableFilterComposer(
+            $db: $db,
+            $table: $db.repetitionContainers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> repeatItemsRefs(
+    Expression<bool> Function($$RepeatItemsTableFilterComposer f) f,
+  ) {
+    final $$RepeatItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.repeatItems,
+      getReferencedColumn: (t) => t.containerId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$RepeatItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.repeatItems,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -4698,6 +6257,57 @@ class $$DataItemsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> repetitionContainersRefs<T extends Object>(
+    Expression<T> Function($$RepetitionContainersTableAnnotationComposer a) f,
+  ) {
+    final $$RepetitionContainersTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.repetitionContainers,
+          getReferencedColumn: (t) => t.dataItemId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$RepetitionContainersTableAnnotationComposer(
+                $db: $db,
+                $table: $db.repetitionContainers,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> repeatItemsRefs<T extends Object>(
+    Expression<T> Function($$RepeatItemsTableAnnotationComposer a) f,
+  ) {
+    final $$RepeatItemsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.repeatItems,
+      getReferencedColumn: (t) => t.containerId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$RepeatItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.repeatItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$DataItemsTableTableManager
@@ -4716,6 +6326,8 @@ class $$DataItemsTableTableManager
           PrefetchHooks Function({
             bool dataItemTagsRefs,
             bool chatDataLinksRefs,
+            bool repetitionContainersRefs,
+            bool repeatItemsRefs,
           })
         > {
   $$DataItemsTableTableManager(_$AppDatabase db, $DataItemsTable table)
@@ -4786,12 +6398,19 @@ class $$DataItemsTableTableManager
               )
               .toList(),
           prefetchHooksCallback:
-              ({dataItemTagsRefs = false, chatDataLinksRefs = false}) {
+              ({
+                dataItemTagsRefs = false,
+                chatDataLinksRefs = false,
+                repetitionContainersRefs = false,
+                repeatItemsRefs = false,
+              }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
                     if (dataItemTagsRefs) db.dataItemTags,
                     if (chatDataLinksRefs) db.chatDataLinks,
+                    if (repetitionContainersRefs) db.repetitionContainers,
+                    if (repeatItemsRefs) db.repeatItems,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -4836,6 +6455,46 @@ class $$DataItemsTableTableManager
                           referencedColumn: 'data_item_id',
                           typedResults: items,
                         ),
+                      if (repetitionContainersRefs)
+                        await $_getPrefetchedDataByColumns<
+                          DataItemRow,
+                          $DataItemsTable,
+                          RepetitionContainerRow,
+                          $RepetitionContainersTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$DataItemsTableReferences
+                              ._repetitionContainersRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$DataItemsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).repetitionContainersRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'data_item_id',
+                          typedResults: items,
+                        ),
+                      if (repeatItemsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          DataItemRow,
+                          $DataItemsTable,
+                          RepeatItemRow,
+                          $RepeatItemsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$DataItemsTableReferences
+                              ._repeatItemsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$DataItemsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).repeatItemsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'container_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -4856,7 +6515,12 @@ typedef $$DataItemsTableProcessedTableManager =
       $$DataItemsTableUpdateCompanionBuilder,
       (DataItemRow, $$DataItemsTableReferences),
       DataItemRow,
-      PrefetchHooks Function({bool dataItemTagsRefs, bool chatDataLinksRefs})
+      PrefetchHooks Function({
+        bool dataItemTagsRefs,
+        bool chatDataLinksRefs,
+        bool repetitionContainersRefs,
+        bool repeatItemsRefs,
+      })
     >;
 typedef $$TagsTableCreateCompanionBuilder = TagsCompanion Function({
   required String id,
@@ -5822,6 +7486,1202 @@ typedef $$ChatDataLinksTableProcessedTableManager =
       ChatDataLinkRow,
       PrefetchHooks Function({bool chatId, bool dataItemId})
     >;
+typedef $$RepetitionContainersTableCreateCompanionBuilder =
+    RepetitionContainersCompanion Function({
+      required String dataItemId,
+      Value<String> scheduling,
+      Value<int> manualIntervalDays,
+      Value<int> dailyLimit,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$RepetitionContainersTableUpdateCompanionBuilder =
+    RepetitionContainersCompanion Function({
+      Value<String> dataItemId,
+      Value<String> scheduling,
+      Value<int> manualIntervalDays,
+      Value<int> dailyLimit,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+final class $$RepetitionContainersTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $RepetitionContainersTable,
+          RepetitionContainerRow
+        > {
+  $$RepetitionContainersTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $DataItemsTable _dataItemIdTable(_$AppDatabase db) => db.dataItems
+      .createAlias('repetition_containers__data_item_id__data_items__id');
+
+  $$DataItemsTableProcessedTableManager get dataItemId {
+    final $_column = $_itemColumn<String>('data_item_id')!;
+
+    final manager = $$DataItemsTableTableManager(
+      $_db,
+      $_db.dataItems,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_dataItemIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$RepetitionContainersTableFilterComposer
+    extends Composer<_$AppDatabase, $RepetitionContainersTable> {
+  $$RepetitionContainersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get scheduling => $composableBuilder(
+    column: $table.scheduling,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get manualIntervalDays => $composableBuilder(
+    column: $table.manualIntervalDays,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get dailyLimit => $composableBuilder(
+    column: $table.dailyLimit,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$DataItemsTableFilterComposer get dataItemId {
+    final $$DataItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.dataItemId,
+      referencedTable: $db.dataItems,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DataItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.dataItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$RepetitionContainersTableOrderingComposer
+    extends Composer<_$AppDatabase, $RepetitionContainersTable> {
+  $$RepetitionContainersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get scheduling => $composableBuilder(
+    column: $table.scheduling,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get manualIntervalDays => $composableBuilder(
+    column: $table.manualIntervalDays,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get dailyLimit => $composableBuilder(
+    column: $table.dailyLimit,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$DataItemsTableOrderingComposer get dataItemId {
+    final $$DataItemsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.dataItemId,
+      referencedTable: $db.dataItems,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DataItemsTableOrderingComposer(
+            $db: $db,
+            $table: $db.dataItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$RepetitionContainersTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RepetitionContainersTable> {
+  $$RepetitionContainersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get scheduling => $composableBuilder(
+    column: $table.scheduling,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get manualIntervalDays => $composableBuilder(
+    column: $table.manualIntervalDays,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get dailyLimit => $composableBuilder(
+    column: $table.dailyLimit,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$DataItemsTableAnnotationComposer get dataItemId {
+    final $$DataItemsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.dataItemId,
+      referencedTable: $db.dataItems,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DataItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.dataItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$RepetitionContainersTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RepetitionContainersTable,
+          RepetitionContainerRow,
+          $$RepetitionContainersTableFilterComposer,
+          $$RepetitionContainersTableOrderingComposer,
+          $$RepetitionContainersTableAnnotationComposer,
+          $$RepetitionContainersTableCreateCompanionBuilder,
+          $$RepetitionContainersTableUpdateCompanionBuilder,
+          (RepetitionContainerRow, $$RepetitionContainersTableReferences),
+          RepetitionContainerRow,
+          PrefetchHooks Function({bool dataItemId})
+        > {
+  $$RepetitionContainersTableTableManager(
+    _$AppDatabase db,
+    $RepetitionContainersTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RepetitionContainersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RepetitionContainersTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$RepetitionContainersTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> dataItemId = const Value.absent(),
+                Value<String> scheduling = const Value.absent(),
+                Value<int> manualIntervalDays = const Value.absent(),
+                Value<int> dailyLimit = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RepetitionContainersCompanion(
+                dataItemId: dataItemId,
+                scheduling: scheduling,
+                manualIntervalDays: manualIntervalDays,
+                dailyLimit: dailyLimit,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String dataItemId,
+                Value<String> scheduling = const Value.absent(),
+                Value<int> manualIntervalDays = const Value.absent(),
+                Value<int> dailyLimit = const Value.absent(),
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => RepetitionContainersCompanion.insert(
+                dataItemId: dataItemId,
+                scheduling: scheduling,
+                manualIntervalDays: manualIntervalDays,
+                dailyLimit: dailyLimit,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $RepetitionContainersTable,
+                    RepetitionContainerRow
+                  >(table),
+                  $$RepetitionContainersTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({dataItemId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (dataItemId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.dataItemId,
+                        referencedTable: $$RepetitionContainersTableReferences
+                            ._dataItemIdTable(db),
+                        referencedColumn: $$RepetitionContainersTableReferences
+                            ._dataItemIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$RepetitionContainersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RepetitionContainersTable,
+      RepetitionContainerRow,
+      $$RepetitionContainersTableFilterComposer,
+      $$RepetitionContainersTableOrderingComposer,
+      $$RepetitionContainersTableAnnotationComposer,
+      $$RepetitionContainersTableCreateCompanionBuilder,
+      $$RepetitionContainersTableUpdateCompanionBuilder,
+      (RepetitionContainerRow, $$RepetitionContainersTableReferences),
+      RepetitionContainerRow,
+      PrefetchHooks Function({bool dataItemId})
+    >;
+typedef $$RepeatItemsTableCreateCompanionBuilder =
+    RepeatItemsCompanion Function({
+      required String id,
+      required String containerId,
+      required String front,
+      required String back,
+      Value<String> state,
+      required DateTime dueAt,
+      Value<int> intervalDays,
+      Value<double> ease,
+      Value<int> reps,
+      Value<int> lapses,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$RepeatItemsTableUpdateCompanionBuilder =
+    RepeatItemsCompanion Function({
+      Value<String> id,
+      Value<String> containerId,
+      Value<String> front,
+      Value<String> back,
+      Value<String> state,
+      Value<DateTime> dueAt,
+      Value<int> intervalDays,
+      Value<double> ease,
+      Value<int> reps,
+      Value<int> lapses,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+final class $$RepeatItemsTableReferences
+    extends BaseReferences<_$AppDatabase, $RepeatItemsTable, RepeatItemRow> {
+  $$RepeatItemsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $DataItemsTable _containerIdTable(_$AppDatabase db) =>
+      db.dataItems.createAlias('repeat_items__container_id__data_items__id');
+
+  $$DataItemsTableProcessedTableManager get containerId {
+    final $_column = $_itemColumn<String>('container_id')!;
+
+    final manager = $$DataItemsTableTableManager(
+      $_db,
+      $_db.dataItems,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_containerIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$ReviewLogsTable, List<ReviewLogRow>>
+  _reviewLogsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.reviewLogs,
+    aliasName: 'repeat_items__id__review_logs__item_id',
+  );
+
+  $$ReviewLogsTableProcessedTableManager get reviewLogsRefs {
+    final manager = $$ReviewLogsTableTableManager(
+      $_db,
+      $_db.reviewLogs,
+    ).filter((f) => f.itemId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_reviewLogsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$RepeatItemsTableFilterComposer
+    extends Composer<_$AppDatabase, $RepeatItemsTable> {
+  $$RepeatItemsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get front => $composableBuilder(
+    column: $table.front,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get back => $composableBuilder(
+    column: $table.back,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get dueAt => $composableBuilder(
+    column: $table.dueAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get intervalDays => $composableBuilder(
+    column: $table.intervalDays,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get ease => $composableBuilder(
+    column: $table.ease,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get reps => $composableBuilder(
+    column: $table.reps,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lapses => $composableBuilder(
+    column: $table.lapses,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$DataItemsTableFilterComposer get containerId {
+    final $$DataItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.containerId,
+      referencedTable: $db.dataItems,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DataItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.dataItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> reviewLogsRefs(
+    Expression<bool> Function($$ReviewLogsTableFilterComposer f) f,
+  ) {
+    final $$ReviewLogsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.reviewLogs,
+      getReferencedColumn: (t) => t.itemId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ReviewLogsTableFilterComposer(
+            $db: $db,
+            $table: $db.reviewLogs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$RepeatItemsTableOrderingComposer
+    extends Composer<_$AppDatabase, $RepeatItemsTable> {
+  $$RepeatItemsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get front => $composableBuilder(
+    column: $table.front,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get back => $composableBuilder(
+    column: $table.back,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get dueAt => $composableBuilder(
+    column: $table.dueAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get intervalDays => $composableBuilder(
+    column: $table.intervalDays,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get ease => $composableBuilder(
+    column: $table.ease,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get reps => $composableBuilder(
+    column: $table.reps,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lapses => $composableBuilder(
+    column: $table.lapses,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$DataItemsTableOrderingComposer get containerId {
+    final $$DataItemsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.containerId,
+      referencedTable: $db.dataItems,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DataItemsTableOrderingComposer(
+            $db: $db,
+            $table: $db.dataItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$RepeatItemsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RepeatItemsTable> {
+  $$RepeatItemsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get front =>
+      $composableBuilder(column: $table.front, builder: (column) => column);
+
+  GeneratedColumn<String> get back =>
+      $composableBuilder(column: $table.back, builder: (column) => column);
+
+  GeneratedColumn<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get dueAt =>
+      $composableBuilder(column: $table.dueAt, builder: (column) => column);
+
+  GeneratedColumn<int> get intervalDays => $composableBuilder(
+    column: $table.intervalDays,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get ease =>
+      $composableBuilder(column: $table.ease, builder: (column) => column);
+
+  GeneratedColumn<int> get reps =>
+      $composableBuilder(column: $table.reps, builder: (column) => column);
+
+  GeneratedColumn<int> get lapses =>
+      $composableBuilder(column: $table.lapses, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$DataItemsTableAnnotationComposer get containerId {
+    final $$DataItemsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.containerId,
+      referencedTable: $db.dataItems,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DataItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.dataItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> reviewLogsRefs<T extends Object>(
+    Expression<T> Function($$ReviewLogsTableAnnotationComposer a) f,
+  ) {
+    final $$ReviewLogsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.reviewLogs,
+      getReferencedColumn: (t) => t.itemId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ReviewLogsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.reviewLogs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$RepeatItemsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RepeatItemsTable,
+          RepeatItemRow,
+          $$RepeatItemsTableFilterComposer,
+          $$RepeatItemsTableOrderingComposer,
+          $$RepeatItemsTableAnnotationComposer,
+          $$RepeatItemsTableCreateCompanionBuilder,
+          $$RepeatItemsTableUpdateCompanionBuilder,
+          (RepeatItemRow, $$RepeatItemsTableReferences),
+          RepeatItemRow,
+          PrefetchHooks Function({bool containerId, bool reviewLogsRefs})
+        > {
+  $$RepeatItemsTableTableManager(_$AppDatabase db, $RepeatItemsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RepeatItemsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RepeatItemsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RepeatItemsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> containerId = const Value.absent(),
+                Value<String> front = const Value.absent(),
+                Value<String> back = const Value.absent(),
+                Value<String> state = const Value.absent(),
+                Value<DateTime> dueAt = const Value.absent(),
+                Value<int> intervalDays = const Value.absent(),
+                Value<double> ease = const Value.absent(),
+                Value<int> reps = const Value.absent(),
+                Value<int> lapses = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RepeatItemsCompanion(
+                id: id,
+                containerId: containerId,
+                front: front,
+                back: back,
+                state: state,
+                dueAt: dueAt,
+                intervalDays: intervalDays,
+                ease: ease,
+                reps: reps,
+                lapses: lapses,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String containerId,
+                required String front,
+                required String back,
+                Value<String> state = const Value.absent(),
+                required DateTime dueAt,
+                Value<int> intervalDays = const Value.absent(),
+                Value<double> ease = const Value.absent(),
+                Value<int> reps = const Value.absent(),
+                Value<int> lapses = const Value.absent(),
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => RepeatItemsCompanion.insert(
+                id: id,
+                containerId: containerId,
+                front: front,
+                back: back,
+                state: state,
+                dueAt: dueAt,
+                intervalDays: intervalDays,
+                ease: ease,
+                reps: reps,
+                lapses: lapses,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$RepeatItemsTable, RepeatItemRow>(table),
+                  $$RepeatItemsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({containerId = false, reviewLogsRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [if (reviewLogsRefs) db.reviewLogs],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (containerId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.containerId,
+                            referencedTable: $$RepeatItemsTableReferences
+                                ._containerIdTable(db),
+                            referencedColumn: $$RepeatItemsTableReferences
+                                ._containerIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (reviewLogsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          RepeatItemRow,
+                          $RepeatItemsTable,
+                          ReviewLogRow,
+                          $ReviewLogsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$RepeatItemsTableReferences
+                              ._reviewLogsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$RepeatItemsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).reviewLogsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'item_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$RepeatItemsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RepeatItemsTable,
+      RepeatItemRow,
+      $$RepeatItemsTableFilterComposer,
+      $$RepeatItemsTableOrderingComposer,
+      $$RepeatItemsTableAnnotationComposer,
+      $$RepeatItemsTableCreateCompanionBuilder,
+      $$RepeatItemsTableUpdateCompanionBuilder,
+      (RepeatItemRow, $$RepeatItemsTableReferences),
+      RepeatItemRow,
+      PrefetchHooks Function({bool containerId, bool reviewLogsRefs})
+    >;
+typedef $$ReviewLogsTableCreateCompanionBuilder = ReviewLogsCompanion Function({
+  required String id,
+  required String itemId,
+  required String rating,
+  required DateTime answeredAt,
+  Value<int> rowid,
+});
+typedef $$ReviewLogsTableUpdateCompanionBuilder = ReviewLogsCompanion Function({
+  Value<String> id,
+  Value<String> itemId,
+  Value<String> rating,
+  Value<DateTime> answeredAt,
+  Value<int> rowid,
+});
+
+final class $$ReviewLogsTableReferences
+    extends BaseReferences<_$AppDatabase, $ReviewLogsTable, ReviewLogRow> {
+  $$ReviewLogsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $RepeatItemsTable _itemIdTable(_$AppDatabase db) =>
+      db.repeatItems.createAlias('review_logs__item_id__repeat_items__id');
+
+  $$RepeatItemsTableProcessedTableManager get itemId {
+    final $_column = $_itemColumn<String>('item_id')!;
+
+    final manager = $$RepeatItemsTableTableManager(
+      $_db,
+      $_db.repeatItems,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_itemIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ReviewLogsTableFilterComposer
+    extends Composer<_$AppDatabase, $ReviewLogsTable> {
+  $$ReviewLogsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get rating => $composableBuilder(
+    column: $table.rating,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get answeredAt => $composableBuilder(
+    column: $table.answeredAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$RepeatItemsTableFilterComposer get itemId {
+    final $$RepeatItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.itemId,
+      referencedTable: $db.repeatItems,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$RepeatItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.repeatItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ReviewLogsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ReviewLogsTable> {
+  $$ReviewLogsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get rating => $composableBuilder(
+    column: $table.rating,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get answeredAt => $composableBuilder(
+    column: $table.answeredAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$RepeatItemsTableOrderingComposer get itemId {
+    final $$RepeatItemsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.itemId,
+      referencedTable: $db.repeatItems,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$RepeatItemsTableOrderingComposer(
+            $db: $db,
+            $table: $db.repeatItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ReviewLogsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ReviewLogsTable> {
+  $$ReviewLogsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get rating =>
+      $composableBuilder(column: $table.rating, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get answeredAt => $composableBuilder(
+    column: $table.answeredAt,
+    builder: (column) => column,
+  );
+
+  $$RepeatItemsTableAnnotationComposer get itemId {
+    final $$RepeatItemsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.itemId,
+      referencedTable: $db.repeatItems,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$RepeatItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.repeatItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ReviewLogsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ReviewLogsTable,
+          ReviewLogRow,
+          $$ReviewLogsTableFilterComposer,
+          $$ReviewLogsTableOrderingComposer,
+          $$ReviewLogsTableAnnotationComposer,
+          $$ReviewLogsTableCreateCompanionBuilder,
+          $$ReviewLogsTableUpdateCompanionBuilder,
+          (ReviewLogRow, $$ReviewLogsTableReferences),
+          ReviewLogRow,
+          PrefetchHooks Function({bool itemId})
+        > {
+  $$ReviewLogsTableTableManager(_$AppDatabase db, $ReviewLogsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ReviewLogsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ReviewLogsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ReviewLogsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> itemId = const Value.absent(),
+                Value<String> rating = const Value.absent(),
+                Value<DateTime> answeredAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ReviewLogsCompanion(
+                id: id,
+                itemId: itemId,
+                rating: rating,
+                answeredAt: answeredAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String itemId,
+                required String rating,
+                required DateTime answeredAt,
+                Value<int> rowid = const Value.absent(),
+              }) => ReviewLogsCompanion.insert(
+                id: id,
+                itemId: itemId,
+                rating: rating,
+                answeredAt: answeredAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ReviewLogsTable, ReviewLogRow>(table),
+                  $$ReviewLogsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({itemId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (itemId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.itemId,
+                        referencedTable: $$ReviewLogsTableReferences
+                            ._itemIdTable(db),
+                        referencedColumn: $$ReviewLogsTableReferences
+                            ._itemIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ReviewLogsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ReviewLogsTable,
+      ReviewLogRow,
+      $$ReviewLogsTableFilterComposer,
+      $$ReviewLogsTableOrderingComposer,
+      $$ReviewLogsTableAnnotationComposer,
+      $$ReviewLogsTableCreateCompanionBuilder,
+      $$ReviewLogsTableUpdateCompanionBuilder,
+      (ReviewLogRow, $$ReviewLogsTableReferences),
+      ReviewLogRow,
+      PrefetchHooks Function({bool itemId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -5839,4 +8699,10 @@ class $AppDatabaseManager {
       $$DataItemTagsTableTableManager(_db, _db.dataItemTags);
   $$ChatDataLinksTableTableManager get chatDataLinks =>
       $$ChatDataLinksTableTableManager(_db, _db.chatDataLinks);
+  $$RepetitionContainersTableTableManager get repetitionContainers =>
+      $$RepetitionContainersTableTableManager(_db, _db.repetitionContainers);
+  $$RepeatItemsTableTableManager get repeatItems =>
+      $$RepeatItemsTableTableManager(_db, _db.repeatItems);
+  $$ReviewLogsTableTableManager get reviewLogs =>
+      $$ReviewLogsTableTableManager(_db, _db.reviewLogs);
 }

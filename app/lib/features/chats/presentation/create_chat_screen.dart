@@ -13,7 +13,9 @@ import '../../../app/providers.dart';
 import '../../../core/i18n/app_strings.dart';
 import '../../../core/models/chat_mode.dart';
 import '../../../core/models/message.dart';
+import '../../../core/models/repetition.dart';
 import '../../../core/models/schedule_time.dart';
+import '../../../core/services/data_import_service.dart';
 import 'mode_visuals.dart';
 
 class CreateChatScreen extends ConsumerStatefulWidget {
@@ -28,6 +30,9 @@ class _CreateChatScreenState extends ConsumerState<CreateChatScreen> {
   final _descriptionController = TextEditingController();
   final _actionController = TextEditingController();
   final _timeController = TextEditingController(text: '20:00');
+  final _materialsController = TextEditingController();
+  final _manualDaysController = TextEditingController(text: '1');
+  final _dailyLimitController = TextEditingController(text: '20');
 
   int _step = 0;
   String? _avatarPath;
@@ -41,6 +46,10 @@ class _CreateChatScreenState extends ConsumerState<CreateChatScreen> {
   String? _timeError;
   String? _dayError;
   String? _dateError;
+  String? _materialsError;
+  String? _manualDaysError;
+  String? _limitError;
+  RepetitionScheduling _repetitionScheduling = RepetitionScheduling.srs;
   bool _saving = false;
 
   static const _totalSteps = 3;
@@ -55,7 +64,11 @@ class _CreateChatScreenState extends ConsumerState<CreateChatScreen> {
       _weekdays.length != 1 ||
       _oneOff ||
       _date != null ||
-      _actionController.text.trim().isNotEmpty;
+      _actionController.text.trim().isNotEmpty ||
+      _materialsController.text.trim().isNotEmpty ||
+      _repetitionScheduling != RepetitionScheduling.srs ||
+      _manualDaysController.text.trim() != '1' ||
+      _dailyLimitController.text.trim() != '20';
 
   @override
   void dispose() {
@@ -67,6 +80,9 @@ class _CreateChatScreenState extends ConsumerState<CreateChatScreen> {
     _descriptionController.dispose();
     _actionController.dispose();
     _timeController.dispose();
+    _materialsController.dispose();
+    _manualDaysController.dispose();
+    _dailyLimitController.dispose();
     super.dispose();
   }
 
@@ -251,6 +267,9 @@ class _CreateChatScreenState extends ConsumerState<CreateChatScreen> {
   }
 
   Widget _buildModeSetupStep(AppStrings strings) {
+    if (_mode == ChatMode.repetition) {
+      return _buildRepetitionSetup(strings);
+    }
     if (_mode != ChatMode.schedule) {
       final hint = switch (_mode) {
         ChatMode.repetition => strings.setupRepetitionHint,
@@ -417,6 +436,101 @@ class _CreateChatScreenState extends ConsumerState<CreateChatScreen> {
     );
   }
 
+  Widget _buildRepetitionSetup(AppStrings strings) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          strings.setupRepetitionTitle,
+          style: Theme.of(context).textTheme.titleMedium
+              ?.copyWith(fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          strings.setupRepetitionHint,
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+            height: 1.35,
+          ),
+        ),
+        const SizedBox(height: 16),
+        TextField(
+          controller: _materialsController,
+          minLines: 4,
+          maxLines: 8,
+          decoration: InputDecoration(
+            labelText: strings.setupRepetitionMaterials,
+            hintText: strings.setupRepetitionMaterialsHint,
+            errorText: _materialsError,
+            alignLabelWithHint: true,
+          ),
+          onChanged: (_) {
+            if (_materialsError != null) {
+              setState(() => _materialsError = null);
+            }
+          },
+        ),
+        const SizedBox(height: 16),
+        Text(
+          strings.setupRepetitionScheduling,
+          style: const TextStyle(fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: 8),
+        SegmentedButton<RepetitionScheduling>(
+          segments: [
+            ButtonSegment(
+              value: RepetitionScheduling.srs,
+              label: Text(strings.setupRepetitionSrs),
+            ),
+            ButtonSegment(
+              value: RepetitionScheduling.manual,
+              label: Text(strings.setupRepetitionManual),
+            ),
+          ],
+          selected: {_repetitionScheduling},
+          showSelectedIcon: false,
+          style: const ButtonStyle(
+            visualDensity: VisualDensity.compact,
+            textStyle: WidgetStatePropertyAll(TextStyle(fontSize: 12.5)),
+          ),
+          onSelectionChanged: (selection) {
+            setState(() {
+              _repetitionScheduling = selection.first;
+              _manualDaysError = null;
+            });
+          },
+        ),
+        const SizedBox(height: 14),
+        TextField(
+          controller: _manualDaysController,
+          enabled: _repetitionScheduling == RepetitionScheduling.manual,
+          keyboardType: TextInputType.number,
+          decoration: InputDecoration(
+            labelText: strings.repetitionManualDays,
+            errorText: _manualDaysError,
+          ),
+          onChanged: (_) {
+            if (_manualDaysError != null) {
+              setState(() => _manualDaysError = null);
+            }
+          },
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          controller: _dailyLimitController,
+          keyboardType: TextInputType.number,
+          decoration: InputDecoration(
+            labelText: strings.repetitionDailyLimit,
+            errorText: _limitError,
+          ),
+          onChanged: (_) {
+            if (_limitError != null) setState(() => _limitError = null);
+          },
+        ),
+      ],
+    );
+  }
+
   Future<void> _pickDate() async {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
@@ -519,6 +633,25 @@ class _CreateChatScreenState extends ConsumerState<CreateChatScreen> {
       }
     }
 
+    if (_mode == ChatMode.repetition) {
+      final materials = _materialsController.text.trim();
+      if (materials.isNotEmpty &&
+          DataImportService.parsePairs(materials).isEmpty) {
+        setState(() => _materialsError = strings.repetitionBadText);
+        return;
+      }
+      final days = int.tryParse(_manualDaysController.text.trim());
+      if (days == null || days < 1 || days > 3650) {
+        setState(() => _manualDaysError = strings.repetitionInvalidDays);
+        return;
+      }
+      final limit = int.tryParse(_dailyLimitController.text.trim());
+      if (limit == null || limit < 1 || limit > 500) {
+        setState(() => _limitError = strings.repetitionInvalidLimit);
+        return;
+      }
+    }
+
     setState(() => _saving = true);
     try {
       final chatRepo = ref.read(chatRepositoryProvider);
@@ -535,6 +668,24 @@ class _CreateChatScreenState extends ConsumerState<CreateChatScreen> {
         text: _welcomeText(strings),
         role: MessageRole.bot,
       );
+
+      if (_mode == ChatMode.repetition) {
+        final repRepo = ref.read(repetitionRepositoryProvider);
+        final dataRepo = ref.read(dataRepositoryProvider);
+        final containerId = await repRepo.createContainer(
+          title: _nameController.text.trim(),
+          description: _clean(_descriptionController.text),
+          content: _materialsController.text,
+          scheduling: _repetitionScheduling,
+          manualIntervalDays:
+              int.tryParse(_manualDaysController.text.trim()) ?? 1,
+          dailyLimit: int.tryParse(_dailyLimitController.text.trim()) ?? 20,
+        );
+        final container = await dataRepo.getById(containerId);
+        if (container != null) {
+          await dataRepo.attachToChat(chatId: chatId, item: container);
+        }
+      }
 
       if (_mode == ChatMode.schedule) {
         final action = _actionController.text.trim();

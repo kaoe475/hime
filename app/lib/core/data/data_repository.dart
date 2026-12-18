@@ -22,10 +22,7 @@ abstract interface class DataRepository {
   Future<List<DataItem>> search(String query);
 
   /// Прикрепляет объект к чату: связь в `chat_data_links` + карточка в ленте.
-  Future<void> attachToChat({
-    required String chatId,
-    required DataItem item,
-  });
+  Future<void> attachToChat({required String chatId, required DataItem item});
 
   /// Открепляет объект от чата и убирает его карточку из ленты.
   Future<void> detachFromChat({

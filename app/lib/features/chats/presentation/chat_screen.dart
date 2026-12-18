@@ -13,7 +13,9 @@ import '../../../core/models/message.dart';
 import '../../../core/models/reminder_action.dart';
 import '../../../core/models/schedule_event.dart';
 import '../../../core/models/schedule_time.dart';
+import '../../../core/services/data_import_service.dart';
 import '../../data/presentation/data_type_visuals.dart';
+import '../../repetition/presentation/repetition_panel.dart';
 import 'mode_visuals.dart';
 import 'widgets/reminder_dialog.dart';
 
@@ -143,6 +145,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           final messages = ref.watch(messagesProvider(widget.chatId));
           return Column(
             children: [
+              if (chat.mode == ChatMode.repetition)
+                RepetitionPanel(chatId: widget.chatId, chatTitle: chat.title),
               Expanded(
                 child: messages.when(
                   loading: () =>
@@ -234,6 +238,24 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       await ref
           .read(dataRepositoryProvider)
           .attachToChat(chatId: widget.chatId, item: item);
+      final chat = await ref
+          .read(chatRepositoryProvider)
+          .getChat(widget.chatId);
+      if (chat?.mode == ChatMode.repetition && item.type == DataType.card) {
+        final repRepo = ref.read(repetitionRepositoryProvider);
+        final existing = await repRepo.getContainerForChat(widget.chatId);
+        if (existing == null) {
+          await repRepo.ensureContainer(item.id);
+        } else {
+          final content = item.content;
+          if (content != null && content.trim().isNotEmpty) {
+            final pairs = DataImportService.parsePairs(content);
+            if (pairs.isNotEmpty) {
+              await repRepo.addPairs(existing.dataItemId, pairs);
+            }
+          }
+        }
+      }
       _scrollToBottom();
     } catch (_) {
       if (!mounted) return;

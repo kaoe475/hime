@@ -33,9 +33,11 @@ class DriftDataRepository implements DataRepository {
         .watch()
         .map(
           (rows) => rows.map((row) {
-            return _db.dataItems.map(row.data).toDomain(
-              tags: _splitTagNames(row.readNullable<String>('tagNames')),
-            );
+            return _db.dataItems
+                .map(row.data)
+                .toDomain(
+                  tags: _splitTagNames(row.readNullable<String>('tagNames')),
+                );
           }).toList(),
         );
   }
@@ -76,18 +78,19 @@ class DriftDataRepository implements DataRepository {
   @override
   Future<void> update(DataItem item) async {
     await _db.transaction(() async {
-      await (_db.update(_db.dataItems)..where((t) => t.id.equals(item.id)))
-          .write(
-            DataItemsCompanion(
-              type: Value(item.type.id),
-              title: Value(item.title.trim()),
-              description: Value(_clean(item.description)),
-              content: Value(_clean(item.content)),
-              sourceUrl: Value(_clean(item.sourceUrl)),
-              filePath: Value(_clean(item.filePath)),
-              updatedAt: Value(DateTime.now()),
-            ),
-          );
+      await (_db.update(
+        _db.dataItems,
+      )..where((t) => t.id.equals(item.id))).write(
+        DataItemsCompanion(
+          type: Value(item.type.id),
+          title: Value(item.title.trim()),
+          description: Value(_clean(item.description)),
+          content: Value(_clean(item.content)),
+          sourceUrl: Value(_clean(item.sourceUrl)),
+          filePath: Value(_clean(item.filePath)),
+          updatedAt: Value(DateTime.now()),
+        ),
+      );
       await _setTags(item.id, item.tags);
     });
   }
@@ -105,10 +108,9 @@ class DriftDataRepository implements DataRepository {
   @override
   Future<void> delete(String id) async {
     await _db.transaction(() async {
-      await (_db.delete(_db.messages)
-            ..where(
-              (t) => t.kind.equals(MessageKind.card.name) & t.refId.equals(id),
-            ))
+      await (_db.delete(_db.messages)..where(
+            (t) => t.kind.equals(MessageKind.card.name) & t.refId.equals(id),
+          ))
           .go();
       await (_db.delete(_db.dataItems)..where((t) => t.id.equals(id))).go();
       await _cleanupOrphanTags();
@@ -132,11 +134,11 @@ class DriftDataRepository implements DataRepository {
   }) async {
     final now = DateTime.now();
     await _db.transaction(() async {
-      final existing = await (_db.select(_db.chatDataLinks)..where(
-            (t) =>
-                t.chatId.equals(chatId) & t.dataItemId.equals(item.id),
-          ))
-          .getSingleOrNull();
+      final existing =
+          await (_db.select(_db.chatDataLinks)..where(
+                (t) => t.chatId.equals(chatId) & t.dataItemId.equals(item.id),
+              ))
+              .getSingleOrNull();
       if (existing != null) return;
       await _db
           .into(_db.chatDataLinks)
@@ -174,8 +176,7 @@ class DriftDataRepository implements DataRepository {
     final now = DateTime.now();
     await _db.transaction(() async {
       await (_db.delete(_db.chatDataLinks)..where(
-            (t) =>
-                t.chatId.equals(chatId) & t.dataItemId.equals(dataItemId),
+            (t) => t.chatId.equals(chatId) & t.dataItemId.equals(dataItemId),
           ))
           .go();
       await (_db.delete(_db.messages)..where(
@@ -193,9 +194,9 @@ class DriftDataRepository implements DataRepository {
 
   Future<void> _setTags(String itemId, Iterable<String> rawTags) async {
     final names = normalizeTags(rawTags);
-    await (_db.delete(_db.dataItemTags)
-          ..where((t) => t.dataItemId.equals(itemId)))
-        .go();
+    await (_db.delete(
+      _db.dataItemTags,
+    )..where((t) => t.dataItemId.equals(itemId))).go();
     for (final name in names) {
       var tag = await (_db.select(
         _db.tags,
@@ -218,10 +219,7 @@ class DriftDataRepository implements DataRepository {
       await _db
           .into(_db.dataItemTags)
           .insert(
-            DataItemTagsCompanion.insert(
-              dataItemId: itemId,
-              tagId: tag.id,
-            ),
+            DataItemTagsCompanion.insert(dataItemId: itemId, tagId: tag.id),
             mode: InsertMode.insertOrIgnore,
           );
     }
@@ -236,10 +234,12 @@ class DriftDataRepository implements DataRepository {
 
   Future<Map<String, List<String>>> _tagNamesFor(Set<String> itemIds) async {
     if (itemIds.isEmpty) return const {};
-    final rows = await _db.customSelect(
-      'SELECT dit.data_item_id AS itemId, t.name AS name '
-      'FROM data_item_tags dit JOIN tags t ON t.id = dit.tag_id',
-    ).get();
+    final rows = await _db
+        .customSelect(
+          'SELECT dit.data_item_id AS itemId, t.name AS name '
+          'FROM data_item_tags dit JOIN tags t ON t.id = dit.tag_id',
+        )
+        .get();
     final result = <String, List<String>>{};
     for (final row in rows) {
       final itemId = row.read<String>('itemId');
@@ -254,11 +254,12 @@ class DriftDataRepository implements DataRepository {
 
   static List<String> _splitTagNames(String? raw) {
     if (raw == null || raw.isEmpty) return const [];
-    final names = raw
-        .split(String.fromCharCode(31))
-        .where((name) => name.isNotEmpty)
-        .toList()
-      ..sort();
+    final names =
+        raw
+            .split(String.fromCharCode(31))
+            .where((name) => name.isNotEmpty)
+            .toList()
+          ..sort();
     return names;
   }
 
